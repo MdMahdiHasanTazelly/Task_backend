@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 
 import authRoutes from "./router/auth.route.js";
 import postRoutes from "./router/post.route.js";
+import commentRoutes from "./router/comment.route.js";
 
 
 dotenv.config();
@@ -29,6 +30,8 @@ app.listen(PORT, async () => {
 app.use(authRoutes);
 
 app.use(postRoutes);
+
+app.use(commentRoutes);
 
 
 app.get("/check", async (req, res) => {

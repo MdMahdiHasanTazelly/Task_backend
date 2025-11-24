@@ -31,15 +31,24 @@ export const getAllPosts = async (req, res) => {
 
         const user = await User.findOne({ token });  //to find which posts user has liked
 
-        const posts = await Post.find({})
-            .populate('owner');
+        const posts = await Post.find()
+            .populate("owner")
+            .populate({
+                path: "comments",
+                populate: [
+                    { path: "userId" },
+                    { path: "postId" }
+                ]
+            })
+
+        // .populate("likes");
 
         return res.status(200).json({ posts, likedPosts: user.liked });
+
 
     } catch (error) {
         console.log(error);
         res.status(500).json({ message: error.message });
     }
 }
-
 

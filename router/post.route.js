@@ -6,7 +6,7 @@ const router = Router();
 
 router.route('/createPost').post(createPost);
 
-router.route('/getAllPosts').get(isLoggedIn, getAllPosts);
+router.route('/getAllPosts').post(isLoggedIn, getAllPosts);
 
 
 export default router;
