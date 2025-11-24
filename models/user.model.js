@@ -20,7 +20,13 @@ const UserSchema = new Schema({
     },
     token: {
         type: String,
-    }
+    },
+
+    liked: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Post",
+        default: [],
+    }]
 
 
 });
