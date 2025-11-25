@@ -40,6 +40,7 @@ export const getAllPosts = async (req, res) => {
                     { path: "postId" }
                 ]
             })
+        //.populate("likes");
 
         // .populate("likes");
 
