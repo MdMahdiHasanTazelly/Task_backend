@@ -7,6 +7,8 @@ import authRoutes from "./router/auth.route.js";
 import postRoutes from "./router/post.route.js";
 import commentRoutes from "./router/comment.route.js";
 
+import printAPI from './uitils/multer.js'
+
 
 dotenv.config();
 
@@ -14,10 +16,10 @@ const PORT = process.env.PORT;
 
 const app = express();
 
-app.use(express.json());
+
 app.use(cors({ origin: "*" }));
-
-
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());
 
 
 app.listen(PORT, async () => {
@@ -35,6 +37,7 @@ app.use(commentRoutes);
 
 
 app.get("/check", async (req, res) => {
+    printAPI();
     res.json({ message: "Server is OK!" });
 })
 

@@ -31,6 +31,7 @@ export const createComment = async (req, res) => {
 export const getUser = async (req, res) => {
     try {
         const { token } = req.body;
+        if (!token) return res.status(400).json({ message: "Invalud token" });
 
         const user = await User.findOne({ token });
         if (!user) return res.status(400).json({ message: "No such user exist!" });
@@ -48,6 +49,8 @@ export const addLike = async (req, res) => {
     try {
         const { token, isLiked } = req.body;
         const { postId } = req.params;
+
+        if (!token) return res.status(400).json({ message: "Invalud token" });
 
         //console.log(`${isLiked}==========${token}==========${postId}`)
 

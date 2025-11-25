@@ -6,13 +6,21 @@ export const createPost = async (req, res) => {
 
         const { token, description, isPrivate } = req.body;
 
+        if (!token) return res.status(400).json({ message: "Invalud token" });
+
+        const imageUrl = req.file?.path || null;
+
+        //console.log(token, "++++++", description, "++++++++++", isPrivate, "+++", imageUrl)
+
         const user = await User.findOne({ token });
         if (!user) return res.status(400).json({ message: "No such user!" });
         // if the user exists, then he is the owner of that post
 
         if (token !== user.token) return res.status(400).json({ message: "Unauthorized to create a post!" });
 
-        const post = new Post({ description, isPrivate, owner: user });
+        const post = new Post({
+            description, image: imageUrl, isPrivate, owner: user
+        });
 
         await post.save();
 
@@ -28,6 +36,7 @@ export const createPost = async (req, res) => {
 export const getAllPosts = async (req, res) => {
     try {
         const { token } = req.body;
+        if (!token) return res.status(400).json({ message: "Invalud token" });
 
         const user = await User.findOne({ token });  //to find which posts user has liked
 
